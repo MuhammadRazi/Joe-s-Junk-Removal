@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junk Removal in Fresno, CA | Joe's Junk Removal — You Point, We Haul</title>
+<meta name="description" content="Joe's Junk Removal — fast, eco-friendly junk hauling in Fresno, Clovis, and Fresno &amp; Madera County. Furniture, appliances, yard waste, construction debris, and full property cleanouts. Licensed &amp; insured · free estimates. Call or text (559) 320-7587.">
+<meta name="keywords" content="junk removal Fresno, junk hauling Clovis, furniture removal Fresno, appliance removal, garage cleanout Fresno, property cleanout, yard waste removal, construction debris hauling, Madera County junk removal">
+<meta property="og:title" content="Joe's Junk Removal — Fresno &amp; Clovis · You Point, We Haul">
+<meta property="og:description" content="Fast, eco-friendly junk removal across Fresno, Clovis, and Fresno &amp; Madera County. From a single item to a full cleanout. Free estimates — call or text Joe.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/hero.jpg">
+<meta name="theme-color" content="#161311">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+/* ============================================================
+   JOE'S JUNK REMOVAL — Fresno, CA
+   "You point, we haul." · "Grind hard. Stay humble."
+   White-dominant · black structure · red brand accent (logo/truck),
+   a restrained green for the eco-friendly / green-waste angle.
+   Tools: inline junk estimator + click-to-open "Book the Service" modal.
+   ============================================================ */
+:root{
+  --ink:#161311; --char:#211D1A; --char-2:#2E2823;
+  --red:#E01E26; --red-d:#B4141B; --red-l:#F0424A; --red-soft:#FDEBEC;
+  --green:#2E9E4F; --green-d:#237A3D; --green-soft:#E8F5EC;
+  --paper:#FFFFFF; --mist:#F6F5F4; --card:#ECEAE8;
+  --slate:#565049; --faint:#8B847C; --steel:#B6AFA7;
+  --lline:rgba(22,19,17,.12); --lline-s:rgba(22,19,17,.06);
+  --dline:rgba(255,255,255,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+button,a,summary,textarea,input,select,.tap{touch-action:manipulation;-webkit-tap-highlight-color:rgba(224,30,38,.18)}
+button{font-family:inherit;color:inherit;background:none;border:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--slate);font-family:'Archivo',system-ui,sans-serif;font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2,h3,h4{color:var(--ink);line-height:1.06;font-weight:800;letter-spacing:-.02em}
+h1,h2{text-transform:uppercase;letter-spacing:-.01em}
+a{color:var(--red-d);text-decoration:none}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+img{max-width:100%;height:auto;display:block}
+.ico{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+@media(max-width:640px){.wrap{padding:0 22px}}
+.band{padding:84px 0}
+@media(max-width:640px){.band{padding:56px 0}}
+h2{font-size:clamp(30px,4.4vw,50px)}
+h3{font-size:20px;text-transform:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red-d)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
+.head{max-width:680px;margin-bottom:38px}
+.head h2{margin-top:13px}
+.lead{margin-top:15px;font-size:17px;max-width:600px;text-transform:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px;padding:14px 26px;cursor:pointer;border-radius:8px;border:1.7px solid transparent;transition:transform .14s ease,background .14s ease,color .14s ease,border-color .14s ease}
+.btn .ico{width:18px;height:18px;stroke-width:2}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-red:hover{background:var(--red-d);border-color:var(--red-d);transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-ink:hover{background:var(--char);transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--lline)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.07)}
+.btn-block{width:100%}
+
+.rv{opacity:0;transform:translateY(15px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* topbar */
+.topbar{background:var(--ink);color:#BDB5AC;font-size:13.5px}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 40px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.topbar b{color:#fff;font-weight:600}.topbar a{color:#fff;font-weight:600}
+.topbar .dot{width:4px;height:4px;border-radius:50%;background:var(--red-l)}
+@media(max-width:640px){.topbar-in{padding:7px 22px;gap:10px;font-size:12.5px}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(22,19,17,.97);backdrop-filter:blur(9px);border-bottom:1px solid var(--dline)}
+.nav-in{max-width:1180px;margin:0 auto;padding:7px 40px;display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
+.brand img{height:50px;width:auto}
+.brand .bt{color:#fff;font-weight:800;font-size:16px;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.brand .bt span{color:var(--red-l);display:block;font-size:11px;letter-spacing:.14em;margin-top:3px}
+@media(max-width:520px){.brand .bt{display:none}}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{font-weight:600;font-size:15px;color:#EAE6E2}
+.nav-links a:hover{color:var(--red-l)}
+.nav-acts{display:flex;gap:8px;align-items:center}
+.nav-btn{font-weight:700;font-size:14px;padding:9px 16px;border-radius:7px;cursor:pointer;border:1.7px solid transparent;white-space:nowrap}
+.nav-book{background:transparent;color:#fff;border-color:rgba(255,255,255,.26)}
+.nav-book:hover{border-color:#fff}
+.nav-call{background:var(--red);color:#fff}
+.nav-call:hover{background:var(--red-d)}
+.nav-tog{display:none;border:1px solid var(--dline);border-radius:7px;color:#fff;padding:7px 10px;cursor:pointer}
+.nav-tog .ico{width:20px;height:20px;stroke-width:2}
+@media(max-width:960px){
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--char);border-bottom:1px solid var(--dline);padding:8px 22px 16px;gap:0;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 2px;border-bottom:1px solid var(--dline)}
+  .nav-tog{display:block}.nav-in{padding:7px 20px;gap:10px}
+}
+@media(max-width:600px){.nav-book{display:none}}
+@media(max-width:560px){.brand img{height:44px}.nav-btn{font-size:13px;padding:8px 13px}}
+
+/* hero */
+.hero{background:var(--paper);border-bottom:1px solid var(--lline)}
+.hero-in{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding-top:78px;padding-bottom:82px}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:32px;padding-top:52px;padding-bottom:56px}}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{margin-top:18px;font-size:17.5px;max-width:520px}
+.hero .sub b{color:var(--ink);font-weight:700}
+.hero .ctas{margin-top:27px;display:flex;gap:11px;flex-wrap:wrap}
+.hero .creds{margin-top:28px;display:flex;gap:22px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--lline)}
+.cred{display:flex;flex-direction:column;gap:2px}
+.cred b{color:var(--ink);font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px}
+.cred b .ico{width:16px;height:16px;color:var(--red);stroke-width:2.1}
+.cred b .ico.g{color:var(--green)}
+.cred span{font-size:12.5px;color:var(--faint)}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 24px 50px rgba(22,19,17,.22)}
+.hero-photo .tag{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:8px;padding:11px 15px;font-weight:700;font-size:13px;line-height:1.2;box-shadow:0 10px 24px rgba(22,19,17,.22)}
+.hero-photo .tag small{display:block;font-weight:500;font-size:11px;color:var(--slate)}
+
+/* ===== ESTIMATOR ===== */
+.tool{background:var(--mist);border-bottom:1px solid var(--lline)}
+.es-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:8px;align-items:start}
+@media(max-width:920px){.es-grid{grid-template-columns:1fr;gap:22px}}
+.es-paths{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:520px){.es-paths{grid-template-columns:1fr 1fr}}
+.es-path{border:1.7px solid var(--lline);background:#fff;border-radius:12px;padding:15px 13px;cursor:pointer;text-align:left;transition:all .14s ease;display:flex;gap:11px;align-items:center}
+.es-path .pic{width:40px;height:40px;border-radius:10px;background:var(--mist);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.es-path .pic .ico{width:22px;height:22px;color:var(--ink);stroke-width:1.7}
+.es-path .t{font-weight:800;color:var(--ink);font-size:14px;line-height:1.15}
+.es-path:hover{border-color:var(--red)}
+.es-path[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);box-shadow:inset 0 0 0 1px var(--red)}
+.es-path[aria-pressed="true"] .pic{background:#fff}
+.es-path[aria-pressed="true"] .pic .ico{color:var(--red-d)}
+.es-q{background:#fff;border:1px solid var(--lline);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.es-q .ql{font-weight:700;color:var(--ink);font-size:15px;margin-bottom:10px}
+.es-opts{display:flex;flex-wrap:wrap;gap:7px}
+.es-opt{border:1.6px solid var(--lline);background:#fff;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);transition:all .13s ease}
+.es-opt:hover{border-color:var(--red)}
+.es-opt[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red-d);box-shadow:inset 0 0 0 1px var(--red)}
+.es-note textarea{width:100%;border:1.6px solid var(--lline);border-radius:8px;padding:12px 14px;font-family:inherit;font-size:14.5px;color:var(--ink);resize:vertical;min-height:64px;background:#fff}
+.es-note textarea::placeholder{color:var(--faint)}
+.es-panel{position:sticky;top:88px;background:var(--ink);border-radius:14px;overflow:hidden;color:#fff}
+.es-ph{padding:15px 26px;border-bottom:1px solid var(--dline);display:flex;justify-content:space-between;align-items:center}
+.es-ph .t{font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.es-ph img{height:34px;width:auto;border-radius:50%}
+.es-body{padding:22px 28px 28px}
+.es-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--dline);font-size:14.5px}
+.es-row .k{color:var(--steel);font-weight:500}
+.es-row .v{color:#fff;font-weight:700;text-align:right}
+.es-tip{margin-top:16px;background:rgba(46,158,79,.14);border:1px solid rgba(46,158,79,.35);border-radius:9px;padding:11px 14px;font-size:13px;color:#CFEBD6;display:flex;gap:9px;align-items:flex-start}
+.es-tip .ico{width:17px;height:17px;color:#5FD183;stroke-width:2;flex-shrink:0;margin-top:1px}
+.es-send{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:420px){.es-send{grid-template-columns:1fr}}
+.es-fine{font-size:12px;color:#9A938B;margin-top:13px;line-height:1.55}
+
+/* trust */
+.trust-in{display:flex;flex-wrap:wrap;gap:20px 22px;justify-content:space-between;padding-top:24px;padding-bottom:24px;border-bottom:1px solid var(--lline)}
+.trust-it{display:flex;align-items:center;gap:11px;font-weight:600;font-size:15px;color:var(--ink)}
+.trust-it .ico{width:21px;height:21px;color:var(--red);stroke-width:1.9}
+.trust-it .ico.g{color:var(--green)}
+@media(max-width:760px){.trust-in{gap:14px 22px;justify-content:flex-start}.trust-it{font-size:14px}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.svc{background:#fff;border:1px solid var(--lline);border-radius:12px;padding:26px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.svc:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 16px 34px rgba(22,19,17,.09)}
+.svc-ic{width:46px;height:46px;border-radius:10px;background:var(--red-soft);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.svc-ic .ico{width:23px;height:23px;color:var(--red-d);stroke-width:1.7}
+.svc.eco .svc-ic{background:var(--green-soft)}
+.svc.eco .svc-ic .ico{color:var(--green-d)}
+.svc.eco:hover{border-color:var(--green)}
+.svc h3{font-size:18px}
+.svc p{margin-top:7px;font-size:14.5px}
+@media(max-width:820px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+
+/* before/after */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:720px){.ba-grid{grid-template-columns:1fr}}
+.ba{position:relative;border-radius:12px;overflow:hidden;background:var(--ink);cursor:pointer;border:none}
+.ba img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ba .lab{position:absolute;top:14px;left:14px;background:var(--ink);color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:6px}
+.ba.after .lab{background:var(--green)}
+.ba-note{margin-top:16px;font-size:14.5px;color:var(--slate);display:flex;align-items:center;gap:9px}
+.ba-note .ico{width:18px;height:18px;color:var(--red);stroke-width:2}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.gal button{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:none;background:var(--ink)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gal button:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 13px;background:linear-gradient(0deg,rgba(22,19,17,.86),transparent);color:#fff;font-size:12.5px;font-weight:600;text-align:left}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.gal{grid-template-columns:1fr}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:30px}}
+.about-grid img{border-radius:12px;width:100%;object-fit:cover;box-shadow:0 18px 40px rgba(22,19,17,.16)}
+.about-pts{margin-top:22px;display:grid;gap:13px}
+.about-pt{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.about-pt .ico{width:19px;height:19px;color:var(--red);stroke-width:2;flex-shrink:0;margin-top:3px}
+.about-pt .ico.g{color:var(--green)}
+.about-pt b{color:var(--ink);font-weight:700}
+.about-q{margin-top:24px;padding:18px 22px;background:var(--mist);border-left:3px solid var(--red);border-radius:0 10px 10px 0;font-size:15px;color:var(--ink);font-style:italic}
+
+/* area + contact */
+.area-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+@media(max-width:820px){.area-grid{grid-template-columns:1fr;gap:26px}}
+.map{height:100%;min-height:420px;width:100%;border-radius:13px;border:1px solid var(--lline);box-shadow:0 14px 34px rgba(22,19,17,.10);overflow:hidden;position:relative;z-index:0;background:var(--card)}
+@media(max-width:820px){.map{min-height:340px}}
+.leaflet-container{font-family:inherit;background:var(--card)}
+.leaflet-tooltip.town-tt{background:var(--ink);color:#fff;border:none;box-shadow:0 4px 12px rgba(0,0,0,.28);font-weight:700;font-size:12px;padding:5px 10px;border-radius:6px}
+.leaflet-tooltip.town-tt.leaflet-tooltip-top::before{border-top-color:var(--ink)}
+.leaflet-bar a{color:var(--ink)!important}
+.map-cap{margin-top:12px;font-size:13px;color:var(--faint);display:flex;align-items:center;gap:8px}
+.map-cap .ico{width:16px;height:16px;color:var(--red);stroke-width:2}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.towns span{font-weight:600;font-size:14px;color:var(--ink);background:var(--card);border-radius:6px;padding:8px 13px}
+.towns span.home{background:var(--ink);color:#fff}
+.info-card{background:#fff;border:1px solid var(--lline);border-radius:13px;padding:28px}
+.info-card h3{font-size:19px;display:flex;align-items:center;gap:9px}
+.info-card h3 .ico{width:20px;height:20px;color:var(--red);stroke-width:1.9}
+.info-line{display:flex;gap:11px;font-size:15px;padding:11px 0;align-items:center;border-bottom:1px solid var(--lline-s)}
+.info-line:last-of-type{border-bottom:none}
+.info-line .ico{width:18px;height:18px;color:var(--red);stroke-width:1.9;flex-shrink:0}
+.info-line small{color:var(--faint)}
+.info-line a{color:var(--ink);font-weight:600}
+
+/* faq */
+.faq-list{max-width:820px;margin:8px auto 0}
+.faq{border-bottom:1px solid var(--lline)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:17px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{width:26px;height:26px;flex-shrink:0;border-radius:50%;border:1.6px solid var(--lline);display:flex;align-items:center;justify-content:center;transition:all .2s ease}
+.faq summary .ic .ico{width:15px;height:15px;color:var(--red-d);stroke-width:2.3}
+.faq[open] summary .ic{background:var(--red);border-color:var(--red);transform:rotate(45deg)}
+.faq[open] summary .ic .ico{color:#fff}
+.faq .a{padding:0 0 22px;font-size:15px;max-width:730px}
+.faq .a a{font-weight:600}
+
+/* cta */
+.cta-band{background:var(--ink);color:#fff;text-align:center}
+.cta-band h2{color:#fff}.cta-band h2 em{font-style:normal;color:var(--red-l)}
+.cta-band p{margin-top:13px;color:#BDB5AC;font-size:17px;max-width:560px;margin-left:auto;margin-right:auto}
+.cta-band .ctas{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer{background:#0F0C0B;color:#9C948C;padding:56px 0 26px}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+.f-brand{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.f-brand img{height:56px;width:auto}
+.f-brand b{color:#fff;font-size:18px;text-transform:uppercase;letter-spacing:-.01em}
+footer p{font-size:14px;line-height:1.7}
+footer h4{color:#fff;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+footer ul{list-style:none}footer li{margin-bottom:9px;font-size:14px}
+footer a{color:#9C948C}footer a:hover{color:#fff}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--dline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+.f-bottom .credit{font-weight:800;font-size:14.5px;color:#fff}
+.f-bottom .credit a{color:#fff}
+.f-bottom .credit span{color:var(--red-l)}
+@media(max-width:760px){.f-grid{grid-template-columns:1fr;gap:28px}}
+
+/* sticky mobile */
+.stickybar{display:none}
+@media(max-width:760px){
+  .stickybar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--ink);border-top:1px solid var(--dline)}
+  .stickybar a,.stickybar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;color:#fff;font-size:12px;font-weight:700;border-right:1px solid var(--dline);cursor:pointer}
+  .stickybar a:last-child,.stickybar button:last-child{border-right:none}
+  .stickybar .ico{width:19px;height:19px;color:var(--red-l);stroke-width:2}
+  body{padding-bottom:62px}
+}
+
+/* lightbox */
+#lb{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,8,7,.95);align-items:center;justify-content:center;padding:24px}
+#lb img{max-width:min(960px,92vw);max-height:86vh;border-radius:10px}
+#lb button{position:absolute;top:20px;right:24px;color:#fff}
+
+/* ===== BOOK-THE-SERVICE MODAL ===== */
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(15,12,10,.62);backdrop-filter:blur(3px);padding:24px;overflow-y:auto}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:560px;width:100%;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.modal-card{animation:none}}
+.modal-head{background:var(--ink);color:#fff;padding:20px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.modal-head h3{color:#fff;font-size:21px}
+.modal-head p{color:#BDB5AC;font-size:13px;margin-top:4px;line-height:1.4}
+.modal-close{color:#fff;border:1px solid var(--dline);border-radius:8px;padding:7px;cursor:pointer;flex-shrink:0}
+.modal-close .ico{width:20px;height:20px;stroke-width:2}
+.modal-body{padding:22px 26px 26px}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:700;color:var(--ink);font-size:13.5px;margin-bottom:7px}
+.field label span{font-weight:500;color:var(--faint)}
+.field input,.field select,.field textarea{width:100%;border:1.6px solid var(--lline);border-radius:9px;padding:12px 13px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff}
+.field textarea{resize:vertical;min-height:60px}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:460px){.field-row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.6px solid var(--lline);background:#fff;border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);transition:all .13s ease}
+.chip:hover{border-color:var(--red)}
+.chip[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red-d);box-shadow:inset 0 0 0 1px var(--red)}
+.modal-send{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:460px){.modal-send{grid-template-columns:1fr}}
+.modal-fine{margin-top:13px;font-size:12.5px;color:var(--faint);line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.modal-fine .ico{width:15px;height:15px;color:var(--green);stroke-width:2;flex-shrink:0;margin-top:2px}
+</style>
+</head>
+<body id="top">
+
+<svg class="sr" aria-hidden="true"><defs>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5h11v10H2zM13 8h4l4 3v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2zM6 18v2M18 18v2"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M15 21V9h3a1 1 0 0 1 1 1v11M3 21h18M9 8h2M9 12h2M9 16h2"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 6 12 4 20 4c0 8-4 16-9 16zM4 13c5-1 9 1 12 5"/></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24"><path d="m14 6 6 6-3 3-6-6zM11 9 3 17v4h4l8-8"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 9h16M8 3v4M16 3v4M8 13h2M12 13h2M8 17h2M12 17h2"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v13H4z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5C17 4.6 14.8 3 12 3S7 4.6 7 6.5 9.2 10 12 10s5 1.6 5 3.5S14.8 17 12 17s-5-1.6-5-3.5"/></symbol>
+</defs></svg>
+
+<!-- TOPBAR -->
+<div class="topbar"><div class="topbar-in">
+  <b>You Point, We Haul.</b><span class="dot"></span>
+  <span>Fresno, Clovis &amp; Fresno / Madera County</span><span class="dot"></span>
+  <a href="tel:+15593207587">(559) 320-7587</a>
+</div></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand"><img src="images/logo.png" alt="Joe's Junk Removal logo"><span class="bt">Joe's Junk Removal<span>Fresno, CA</span></span></a>
+    <nav id="navLinks" class="nav-links">
+      <a href="#quote">Free Quote</a>
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#about">About</a>
+      <a href="#area">Area</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-acts">
+      <button class="nav-btn nav-book" onclick="openBook()">Book the Service</button>
+      <a href="tel:+15593207587" class="nav-btn nav-call">Call / Text</a>
+      <button id="navTog" class="nav-tog" aria-label="Menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Junk Removal · Fresno &amp; Clovis, CA</span>
+      <h1>Junk Removal, Done Right. <em>You Point, We Haul.</em></h1>
+      <p class="sub">From a single couch to a full property cleanout, <b>Joe hauls it all</b> — furniture, appliances, yard waste, and construction debris across Fresno, Clovis, and Fresno &amp; Madera County. Eco-friendly disposal, fair pricing, and free estimates. Call or text Joe anytime.</p>
+      <div class="ctas">
+        <button class="btn btn-red" onclick="openBook()"><svg class="ico"><use href="#i-calendar"/></svg>Book the Service</button>
+        <a href="tel:+15593207587" class="btn btn-line"><svg class="ico"><use href="#i-phone"/></svg>(559) 320-7587</a>
+      </div>
+      <div class="creds">
+        <div class="cred"><b><svg class="ico"><use href="#i-award"/></svg>6+ Years</b><span>Experience</span></div>
+        <div class="cred"><b><svg class="ico"><use href="#i-shield"/></svg>Licensed</b><span>&amp; Insured</span></div>
+        <div class="cred"><b><svg class="ico g"><use href="#i-leaf"/></svg>Eco-Friendly</b><span>Proper disposal</span></div>
+        <div class="cred"><b><svg class="ico"><use href="#i-home"/></svg>Locally Owned</b><span>Fresno, CA</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="images/hero.jpg" alt="Joe of Joe's Junk Removal hauling debris on a job in Fresno, California">
+      <div class="tag">On the job<small>Fresno &amp; Clovis · you point, we haul</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATOR -->
+<section class="tool band" id="quote">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Free Quote</span>
+      <h2>Get your free quote in 30 seconds</h2>
+      <p class="lead">Tell Joe what you need hauled and it goes straight to his phone by text or email. Fastest quotes come with a couple photos — you can add those in your text.</p>
+    </div>
+    <div class="es-grid">
+      <div>
+        <div id="esPaths" class="es-paths">
+          <button type="button" class="es-path" data-k="items"><span class="pic"><svg class="ico"><use href="#i-truck"/></svg></span><span class="t">Single / Few Items</span></button>
+          <button type="button" class="es-path" data-k="furniture"><span class="pic"><svg class="ico"><use href="#i-sofa"/></svg></span><span class="t">Furniture &amp; Appliances</span></button>
+          <button type="button" class="es-path" data-k="cleanout"><span class="pic"><svg class="ico"><use href="#i-box"/></svg></span><span class="t">Garage / Storage</span></button>
+          <button type="button" class="es-path" data-k="property"><span class="pic"><svg class="ico"><use href="#i-building"/></svg></span><span class="t">Property Cleanout</span></button>
+          <button type="button" class="es-path" data-k="yard"><span class="pic"><svg class="ico"><use href="#i-leaf"/></svg></span><span class="t">Yard Waste</span></button>
+          <button type="button" class="es-path" data-k="construction"><span class="pic"><svg class="ico"><use href="#i-hammer"/></svg></span><span class="t">Construction Debris</span></button>
+        </div>
+        <div id="esQuestions"></div>
+        <div class="es-q es-note">
+          <div class="ql">Anything else? <span style="font-weight:500;color:var(--faint)">(optional)</span></div>
+          <textarea id="esNote" placeholder="Tell Joe a bit more — what it is, how much, or when you need it gone."></textarea>
+        </div>
+      </div>
+      <aside class="es-panel">
+        <div class="es-ph"><span class="t">Your Request</span><img src="images/logo.png" alt="Joe's Junk Removal"></div>
+        <div class="es-body">
+          <div class="es-row"><span class="k">Job</span><span class="v" id="qsProject">—</span></div>
+          <div class="es-row"><span class="k" id="qsK1">—</span><span class="v" id="qsV1">—</span></div>
+          <div class="es-row"><span class="k" id="qsK2">—</span><span class="v" id="qsV2">—</span></div>
+          <div class="es-row"><span class="k" id="qsK3">—</span><span class="v" id="qsV3">—</span></div>
+          <div class="es-tip"><svg class="ico"><use href="#i-camera"/></svg><span>Snap a couple photos of the junk and attach them to your text — Joe can quote it faster that way.</span></div>
+          <div class="es-send">
+            <a id="esText" class="btn btn-red btn-block" href="#"><svg class="ico"><use href="#i-chat"/></svg>Text it to Joe</a>
+            <a id="esMail" class="btn btn-ghost btn-block" href="#"><svg class="ico"><use href="#i-mail"/></svg>Email instead</a>
+          </div>
+          <p class="es-fine">Prefer to talk? Call or text <a href="tel:+15593207587" style="color:#fff;font-weight:700">(559) 320-7587</a> anytime. Free estimates, no pressure.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="wrap">
+  <div class="trust-in">
+    <div class="trust-it"><svg class="ico"><use href="#i-award"/></svg>6+ Years Experience</div>
+    <div class="trust-it"><svg class="ico"><use href="#i-shield"/></svg>Licensed &amp; Insured</div>
+    <div class="trust-it"><svg class="ico"><use href="#i-home"/></svg>Locally Owned &amp; Operated</div>
+    <div class="trust-it"><svg class="ico g"><use href="#i-leaf"/></svg>Eco-Friendly Disposal</div>
+    <div class="trust-it"><svg class="ico"><use href="#i-dollar"/></svg>Free Estimates</div>
+    <div class="trust-it"><svg class="ico"><use href="#i-clock"/></svg>Call or Text Anytime</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">What We Haul</span>
+      <h2>No job too big or too small</h2>
+      <p class="lead">Point at the problem and Joe takes care of the rest — loaded, hauled, and disposed of responsibly, with recycling and donation whenever possible.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv">
+        <div class="svc-ic"><svg class="ico"><use href="#i-sofa"/></svg></div>
+        <h3>Furniture &amp; Appliances</h3>
+        <p>Couches, recliners, mattresses, tables, fridges, washers, dryers, and hot tubs — hauled from anywhere on your property.</p>
+      </div>
+      <div class="svc rv">
+        <div class="svc-ic"><svg class="ico"><use href="#i-box"/></svg></div>
+        <h3>Garage &amp; Storage Cleanouts</h3>
+        <p>Reclaim your garage, shed, or storage unit. Joe clears the clutter and hauls it all away so you get your space back.</p>
+      </div>
+      <div class="svc rv">
+        <div class="svc-ic"><svg class="ico"><use href="#i-building"/></svg></div>
+        <h3>Property &amp; Apartment Cleanouts</h3>
+        <p>Full-service cleanouts for apartments, homes, rental turnovers, and estates — from a few leftover items to the whole place.</p>
+      </div>
+      <div class="svc eco rv">
+        <div class="svc-ic"><svg class="ico"><use href="#i-leaf"/></svg></div>
+        <h3>Yard Waste &amp; Debris</h3>
+        <p>Brush piles, tree trimmings, branches, and green waste cleared out and disposed of the eco-friendly way.</p>
+      </div>
+      <div class="svc rv">
+        <div class="svc-ic"><svg class="ico"><use href="#i-hammer"/></svg></div>
+        <h3>Construction &amp; Remodel Debris</h3>
+        <p>Wood, drywall, old cabinets, flooring, and remodel leftovers hauled off so your project site stays clear.</p>
+      </div>
+      <div class="svc rv">
+        <div class="svc-ic"><svg class="ico"><use href="#i-truck"/></svg></div>
+        <h3>Single-Item Pickups</h3>
+        <p>Just one couch, mattress, or appliance to get rid of? No problem — no job is too small for Joe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="band" id="work" style="background:var(--mist);border-top:1px solid var(--lline);border-bottom:1px solid var(--lline)">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Before &amp; After</span>
+      <h2>Cluttered to clear</h2>
+      <p class="lead">Junk piled up along the fence, gone the same visit — hauled out and the space handed back clean.</p>
+    </div>
+    <div class="ba-grid">
+      <button class="ba before" onclick="openLB(0)"><span class="lab">Before</span><img src="images/before.jpg" alt="Furniture and junk piled along a fence before Joe's Junk Removal"></button>
+      <button class="ba after" onclick="openLB(1)"><span class="lab">After</span><img src="images/after.jpg" alt="The same yard cleared out after Joe's Junk Removal hauled it away"></button>
+    </div>
+    <p class="ba-note"><svg class="ico"><use href="#i-check"/></svg>Tap either photo to view it full size.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="band" id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Recent Jobs</span>
+      <h2>On the job around Fresno</h2>
+    </div>
+    <div class="gal">
+      <button onclick="openLB(2)"><img src="images/garage.jpg" alt="Garage cleanout in progress"><figcaption>Garage cleanout</figcaption></button>
+      <button onclick="openLB(3)"><img src="images/before.jpg" alt="Furniture and mattress haul-away"><figcaption>Furniture &amp; mattress haul</figcaption></button>
+      <button onclick="openLB(4)"><img src="images/hero.jpg" alt="Joe clearing yard debris on the job"><figcaption>Yard debris haul-away</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="band" id="about" style="background:var(--mist);border-top:1px solid var(--lline);border-bottom:1px solid var(--lline)">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2 style="margin-top:13px">Meet Joe</h2>
+      <p class="lead">After six years in the junk removal industry — four of them in management — Joe took a leap and launched Joe's Junk Removal, saving up to buy his own truck and trailer. Every job is handled by Joe himself, with the professionalism and hustle those years taught him.</p>
+      <div class="about-pts">
+        <div class="about-pt"><svg class="ico"><use href="#i-check"/></svg><span><b>Owner-operated.</b> You deal with Joe directly, start to finish — no call center, no runaround.</span></div>
+        <div class="about-pt"><svg class="ico"><use href="#i-check"/></svg><span><b>Honest &amp; fair.</b> Straightforward pricing and someone who genuinely cares about the job being done right.</span></div>
+        <div class="about-pt"><svg class="ico g"><use href="#i-leaf"/></svg><span><b>Eco-friendly.</b> Joe recycles and donates whenever possible, keeping junk out of the landfill and off the roadside.</span></div>
+        <div class="about-pt"><svg class="ico"><use href="#i-check"/></svg><span><b>Big or small.</b> From a single-item pickup to a full property cleanout, no job is too big or too small.</span></div>
+      </div>
+      <div class="about-q">"Grind hard. Stay humble. From single-item pickups to full cleanouts — you point, we haul."</div>
+    </div>
+    <img src="images/about.jpg" alt="Joe's Junk Removal truck and trailer at a cleared job site in Fresno">
+  </div>
+</section>
+
+<!-- AREA + CONTACT -->
+<section class="band" id="area">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Service Area</span>
+      <h2>Serving Fresno &amp; the Central Valley</h2>
+      <p class="lead">Based in Fresno and hauling across Clovis and the greater Fresno and Madera County area. Not sure if you're covered? Just call or text — Joe will let you know.</p>
+    </div>
+    <div class="area-grid" id="contact">
+      <div>
+        <div id="map" class="map" role="img" aria-label="Map of Joe's Junk Removal service area across Fresno, Clovis, and Madera County, California"></div>
+        <p class="map-cap"><svg class="ico"><use href="#i-pin"/></svg>Serving Fresno, Clovis, and the surrounding Fresno &amp; Madera County area.</p>
+        <div class="towns">
+          <span class="home">Fresno</span>
+          <span>Clovis</span>
+          <span>Madera</span>
+          <span>Sanger</span>
+          <span>Selma</span>
+          <span>Kerman</span>
+          <span>Fresno County</span>
+          <span>Madera County</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><svg class="ico"><use href="#i-phone"/></svg>Get in touch</h3>
+        <div class="info-line"><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+15593207587">(559) 320-7587</a><small style="margin-left:auto">Call or text</small></div>
+        <div class="info-line"><svg class="ico"><use href="#i-mail"/></svg><a href="mailto:joesjunkremovalfresno@gmail.com">joesjunkremovalfresno@gmail.com</a></div>
+        <div class="info-line"><svg class="ico"><use href="#i-fb"/></svg><a href="https://www.facebook.com/profile.php?id=61590581645202" target="_blank" rel="noopener">Joe's Junk Removal</a></div>
+        <div class="info-line"><svg class="ico"><use href="#i-pin"/></svg>Fresno, CA 93701</div>
+        <div class="info-line"><svg class="ico"><use href="#i-clock"/></svg>Available anytime — call or text</div>
+        <button class="btn btn-red btn-block" style="margin-top:16px" onclick="openBook()"><svg class="ico"><use href="#i-calendar"/></svg>Book the Service</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq" style="background:var(--mist);border-top:1px solid var(--lline);border-bottom:1px solid var(--lline)">
+  <div class="wrap">
+    <div class="head" style="text-align:center;margin:0 auto 30px">
+      <span class="eyebrow">FAQ</span>
+      <h2>Good questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq"><summary>How much does junk removal cost?<span class="ic"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="a">Pricing depends on how much you have and what it is, so every job is quoted individually and estimates are always free. The fastest way to get a number is to text Joe a couple photos — build your quote above or call <a href="tel:+15593207587">(559) 320-7587</a>.</div></details>
+      <details class="faq"><summary>What kind of junk do you take?<span class="ic"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="a">Furniture, appliances, mattresses, hot tubs, yard waste, construction and remodel debris, and full garage, storage, apartment, or property cleanouts. If it's clutter and it's in your way, ask — chances are Joe can haul it.</div></details>
+      <details class="faq"><summary>Do you recycle or donate?<span class="ic"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="a">Yes. Joe practices proper, eco-friendly disposal and recycles or donates items whenever possible to keep usable stuff out of the landfill — and never dumps on the side of the road.</div></details>
+      <details class="faq"><summary>Is one item too small to bother with?<span class="ic"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="a">Not at all. Whether it's a single couch, one mattress, or one appliance, no job is too small. You point, Joe hauls.</div></details>
+      <details class="faq"><summary>What areas do you serve?<span class="ic"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="a">Fresno, Clovis, and the surrounding Fresno and Madera County area, including nearby towns like Sanger, Selma, and Kerman. If you're close and not sure, just ask.</div></details>
+      <details class="faq"><summary>How do I book or get started?<span class="ic"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="a">Use the <button type="button" onclick="openBook()" style="color:var(--red-d);font-weight:700;cursor:pointer;text-decoration:underline">Book the Service</button> button to send Joe your details, build a quick quote above, or just call or text <a href="tel:+15593207587">(559) 320-7587</a> anytime.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="band cta-band">
+  <div class="wrap">
+    <h2>Ready to get your <em>space back?</em></h2>
+    <p>Fast, friendly, eco-friendly junk removal across Fresno and Clovis. Call or text Joe, or book your service in a minute.</p>
+    <div class="ctas">
+      <a href="tel:+15593207587" class="btn btn-red"><svg class="ico"><use href="#i-phone"/></svg>(559) 320-7587</a>
+      <button class="btn btn-ghost" onclick="openBook()"><svg class="ico"><use href="#i-calendar"/></svg>Book the Service</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand"><img src="images/logo.png" alt="Joe's Junk Removal logo"><b>Joe's Junk Removal</b></div>
+        <p>Fast, eco-friendly junk removal serving Fresno, Clovis, and the greater Fresno &amp; Madera County area. From a single item to a full cleanout — you point, we haul.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Furniture &amp; Appliances</a></li>
+          <li><a href="#services">Garage &amp; Storage Cleanouts</a></li>
+          <li><a href="#services">Property &amp; Apartment Cleanouts</a></li>
+          <li><a href="#services">Yard Waste &amp; Debris</a></li>
+          <li><a href="#services">Construction Debris</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15593207587">(559) 320-7587</a></li>
+          <li><a href="mailto:joesjunkremovalfresno@gmail.com">joesjunkremovalfresno@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61590581645202" target="_blank" rel="noopener">Facebook</a></li>
+          <li>Fresno, CA · Call or text anytime</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr"></span> Joe's Junk Removal. All rights reserved.</span>
+      <span class="credit">Designed by <a href="https://www.facebook.com/profile.php?id=61586213690864" target="_blank" rel="noopener"><span>BizzBooster</span></a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE -->
+<div class="stickybar">
+  <a href="tel:+15593207587"><svg class="ico"><use href="#i-phone"/></svg>Call</a>
+  <a href="sms:+15593207587"><svg class="ico"><use href="#i-chat"/></svg>Text</a>
+  <button onclick="openBook()"><svg class="ico"><use href="#i-calendar"/></svg>Book</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lb" onclick="closeLB()"><img id="lbImg" src="" alt=""><button aria-label="Close"><svg class="ico" style="width:30px;height:30px"><use href="#i-x"/></svg></button></div>
+
+<!-- BOOK THE SERVICE MODAL -->
+<div class="modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="bookTitle">Book the Service</h3>
+        <p>Send Joe your details and he'll text you back to confirm your time.</p>
+      </div>
+      <button class="modal-close" onclick="closeBook()" aria-label="Close booking form"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label for="bkName">Your name</label><input id="bkName" type="text" placeholder="Full name"></div>
+        <div class="field"><label for="bkPhone">Phone</label><input id="bkPhone" type="tel" placeholder="(559) 000-0000"></div>
+      </div>
+      <div class="field"><label for="bkAddr">Address / pickup location</label><input id="bkAddr" type="text" placeholder="Street, city"></div>
+      <div class="field"><label for="bkService">Service needed</label>
+        <select id="bkService">
+          <option>Single-item pickup</option>
+          <option>Furniture removal</option>
+          <option>Appliance removal</option>
+          <option>Mattress removal</option>
+          <option>Hot tub removal</option>
+          <option>Garage / storage cleanout</option>
+          <option>Property / apartment cleanout</option>
+          <option>Yard waste &amp; debris</option>
+          <option>Construction / remodel debris</option>
+          <option>Other / not sure</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="bkDate">Preferred date</label><input id="bkDate" type="date"></div>
+        <div class="field"><label>Preferred time</label>
+          <div class="chips" id="bkTime">
+            <button type="button" class="chip" data-v="Morning" aria-pressed="true">Morning</button>
+            <button type="button" class="chip" data-v="Afternoon" aria-pressed="false">Afternoon</button>
+            <button type="button" class="chip" data-v="Evening" aria-pressed="false">Evening</button>
+            <button type="button" class="chip" data-v="Any time" aria-pressed="false">Any time</button>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label for="bkNote">Notes <span>(optional)</span></label><textarea id="bkNote" placeholder="What needs hauling, how much, gate codes, etc."></textarea></div>
+      <div class="modal-send">
+        <a id="bkText" class="btn btn-red btn-block" href="#"><svg class="ico"><use href="#i-chat"/></svg>Text booking request</a>
+        <a id="bkMail" class="btn btn-line btn-block" href="#"><svg class="ico"><use href="#i-mail"/></svg>Email instead</a>
+      </div>
+      <p class="modal-fine"><svg class="ico"><use href="#i-check"/></svg>This sends your request to Joe — it's not confirmed until he texts you back to lock in the time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SEO: structured data -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "name":"Joe's Junk Removal",
+  "description":"Fast, eco-friendly junk removal serving Fresno, Clovis, and the greater Fresno and Madera County area. Furniture, appliances, yard waste, construction debris, and full property cleanouts. Free estimates.",
+  "image":"images/hero.jpg",
+  "telephone":"+1-559-320-7587",
+  "email":"joesjunkremovalfresno@gmail.com",
+  "priceRange":"$$",
+  "founder":"Joe",
+  "slogan":"You point, we haul.",
+  "address":{"@type":"PostalAddress","streetAddress":"216 N Glenn Ave","addressLocality":"Fresno","addressRegion":"CA","postalCode":"93701","addressCountry":"US"},
+  "areaServed":["Fresno CA","Clovis CA","Madera CA","Sanger CA","Selma CA","Kerman CA","Fresno County CA","Madera County CA"],
+  "sameAs":["https://www.facebook.com/profile.php?id=61590581645202"],
+  "makesOffer":[
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Furniture and Appliance Removal"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Garage and Storage Cleanouts"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Property and Apartment Cleanouts"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Yard Waste and Debris Removal"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Construction and Remodel Debris Removal"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Single Item Junk Pickup"}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How much does junk removal cost?","acceptedAnswer":{"@type":"Answer","text":"Pricing depends on how much you have and what it is, so every job is quoted individually and estimates are free. Texting a couple photos to Joe is the fastest way to get a number."}},
+    {"@type":"Question","name":"What kind of junk do you take?","acceptedAnswer":{"@type":"Answer","text":"Furniture, appliances, mattresses, hot tubs, yard waste, construction and remodel debris, and full garage, storage, apartment or property cleanouts."}},
+    {"@type":"Question","name":"Do you recycle or donate?","acceptedAnswer":{"@type":"Answer","text":"Yes. Joe practices eco-friendly disposal and recycles or donates items whenever possible to keep usable goods out of the landfill."}},
+    {"@type":"Question","name":"Is one item too small?","acceptedAnswer":{"@type":"Answer","text":"No job is too small. Whether it is a single couch, one mattress, or one appliance, Joe can haul it."}},
+    {"@type":"Question","name":"What areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"Fresno, Clovis, and the surrounding Fresno and Madera County area, including nearby towns such as Sanger, Selma, and Kerman."}},
+    {"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Use the Book the Service form to send Joe your details, build a quick quote online, or call or text (559) 320-7587 anytime."}}
+  ]
+}
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* nav */
+var tog=document.getElementById('navTog'),links=document.getElementById('navLinks');
+tog.addEventListener('click',function(){var o=links.classList.toggle('open');tog.setAttribute('aria-expanded',o?'true':'false');tog.innerHTML=o?'<svg class="ico"><use href="#i-x"/></svg>':'<svg class="ico"><use href="#i-menu"/></svg>';});
+links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');tog.setAttribute('aria-expanded','false');});});
+
+/* reveal */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});}
+
+/* lightbox */
+var LB=['images/before.jpg','images/after.jpg','images/garage.jpg','images/before.jpg','images/hero.jpg'];
+var LBA=['Before — junk piled along the fence','After — cleared out','Garage cleanout','Furniture and mattress haul','On the job clearing yard debris'];
+function openLB(i){document.getElementById('lbImg').src=LB[i];document.getElementById('lbImg').alt=LBA[i];document.getElementById('lb').style.display='flex';}
+function closeLB(){document.getElementById('lb').style.display='none';}
+
+/* ================= BOOK THE SERVICE MODAL ================= */
+var PHONE='+15593207587', MAIL='joesjunkremovalfresno@gmail.com';
+var bookModal=document.getElementById('bookModal');
+function openBook(){bookModal.classList.add('open');document.body.classList.add('locked');buildBooking();setTimeout(function(){var n=document.getElementById('bkName');if(n)n.focus();},60);}
+function closeBook(){bookModal.classList.remove('open');document.body.classList.remove('locked');}
+bookModal.addEventListener('click',function(e){if(e.target===bookModal)closeBook();});
+document.getElementById('bkTime').querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.getElementById('bkTime').querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    c.setAttribute('aria-pressed','true');buildBooking();
+  });
+});
+function bkTimeVal(){var s=document.querySelector('#bkTime .chip[aria-pressed="true"]');return s?s.dataset.v:'Any time';}
+function buildBooking(){
+  var name=document.getElementById('bkName').value.trim();
+  var phone=document.getElementById('bkPhone').value.trim();
+  var addr=document.getElementById('bkAddr').value.trim();
+  var svc=document.getElementById('bkService').value;
+  var date=document.getElementById('bkDate').value;
+  var time=bkTimeVal();
+  var note=document.getElementById('bkNote').value.trim();
+  var msg="Hi Joe, I'd like to book Joe's Junk Removal.\n\n";
+  if(name) msg+="Name: "+name+"\n";
+  if(phone) msg+="Phone: "+phone+"\n";
+  if(addr) msg+="Address: "+addr+"\n";
+  msg+="Service: "+svc+"\n";
+  if(date) msg+="Preferred date: "+date+"\n";
+  msg+="Preferred time: "+time+"\n";
+  if(note) msg+="Notes: "+note+"\n";
+  msg+="\nPlease text me back to confirm. Thanks!";
+  document.getElementById('bkText').href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+  document.getElementById('bkMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Booking request — '+svc)+'&body='+encodeURIComponent(msg);
+}
+['bkName','bkPhone','bkAddr','bkService','bkDate','bkNote'].forEach(function(id){
+  var el=document.getElementById(id);el.addEventListener('input',buildBooking);el.addEventListener('change',buildBooking);
+});
+buildBooking();
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLB();closeBook();}});
+
+/* ================= QUOTE ESTIMATOR ================= */
+var $=function(id){return document.getElementById(id);};
+var CONFIG={
+  items:{project:'Single / Few Items',qs:[
+    {k:'What is it',o:['Furniture','Appliance','Mattress','Hot tub','Other']},
+    {k:'How many',o:['1 item','2–3 items','Several','Not sure']},
+    {k:'Where is it',o:['Curbside / driveway','Inside home','Backyard','Garage']}],def:[4,3,0]},
+  furniture:{project:'Furniture & Appliances',qs:[
+    {k:'Items',o:['Couch / sofa','Mattress / bed','Fridge / washer','Multiple','Other']},
+    {k:'How much',o:['1–2 pieces','About half a load','Full truck load','Not sure']},
+    {k:'Where is it',o:['Curbside','Inside home','Upstairs','Garage']}],def:[4,3,0]},
+  cleanout:{project:'Garage / Storage Cleanout',qs:[
+    {k:'Space',o:['Garage','Storage unit','Shed','A room']},
+    {k:'How full',o:['Partly full','Mostly full','Packed','Not sure']},
+    {k:'Access',o:['Ground level','Stairs','Tight access','Not sure']}],def:[0,3,0]},
+  property:{project:'Property / Apartment Cleanout',qs:[
+    {k:'Type',o:['Apartment','House','Rental turnover','Estate cleanout']},
+    {k:'Size',o:['Studio / 1BR','2–3 BR','4 BR+','Not sure']},
+    {k:'How much',o:['Light','Moderate','Heavy / packed','Not sure']}],def:[0,3,3]},
+  yard:{project:'Yard Waste & Debris',qs:[
+    {k:'Debris',o:['Brush / branches','Leaves / grass','Dirt / soil','Mixed']},
+    {k:'How much',o:['Small pile','Pickup load','Trailer load','Not sure']},
+    {k:'Access',o:['Front yard','Backyard','Alley','Not sure']}],def:[3,3,0]},
+  construction:{project:'Construction / Remodel Debris',qs:[
+    {k:'Debris',o:['Wood / lumber','Drywall','Concrete','Mixed']},
+    {k:'How much',o:['A little','Pickup load','Trailer load','Not sure']},
+    {k:'Access',o:['Curbside','Inside','Backyard','Not sure']}],def:[3,3,0]}
+};
+var sel={path:'items',a:CONFIG.items.def.slice()};
+function rowBtns(list,cur,cb){
+  var wrap=document.createElement('div');wrap.className='es-opts';
+  list.forEach(function(t,i){
+    var b=document.createElement('button');b.type='button';b.className='es-opt';b.textContent=t;
+    b.setAttribute('aria-pressed',i===cur?'true':'false');
+    b.addEventListener('click',function(){cb(i);});
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+function renderQuestions(){
+  var C=CONFIG[sel.path],box=$('esQuestions');box.innerHTML='';
+  C.qs.forEach(function(q,qi){
+    var el=document.createElement('div');el.className='es-q';
+    el.innerHTML='<div class="ql">'+q.k+'</div>';
+    el.appendChild(rowBtns(q.o,sel.a[qi],function(i){sel.a[qi]=i;draw();}));
+    box.appendChild(el);
+  });
+}
+function draw(){
+  var C=CONFIG[sel.path];
+  document.querySelectorAll('#esPaths .es-path').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===sel.path?'true':'false');});
+  $('qsProject').textContent=C.project;
+  var kn=['qsK1','qsK2','qsK3'],vn=['qsV1','qsV2','qsV3'];
+  for(var i=0;i<3;i++){
+    if(C.qs[i]){$(kn[i]).textContent=C.qs[i].k;$(vn[i]).textContent=C.qs[i].o[sel.a[i]];$(kn[i]).parentElement.style.display='';}
+    else{$(kn[i]).parentElement.style.display='none';}
+  }
+  var note=$('esNote').value.trim();
+  var msg="Hi Joe, I'd like a free quote from Joe's Junk Removal.\n\n";
+  msg+="Job: "+C.project+"\n";
+  C.qs.forEach(function(q,qi){msg+=q.k+": "+q.o[sel.a[qi]]+"\n";});
+  if(note) msg+="Details: "+note+"\n";
+  msg+="\nI'll text a couple photos of the items.\nMy address:\nBest time for pickup:";
+  $('esText').href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+  $('esMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Free quote request — '+C.project)+'&body='+encodeURIComponent(msg);
+}
+document.querySelectorAll('#esPaths .es-path').forEach(function(b){
+  b.addEventListener('click',function(){sel={path:b.dataset.k,a:CONFIG[b.dataset.k].def.slice()};renderQuestions();draw();});
+});
+$('esNote').addEventListener('input',draw);
+renderQuestions();draw();
+
+/* ================= SERVICE-AREA MAP ================= */
+(function(){
+  var el=document.getElementById('map');
+  if(!el||!window.L) return;
+  var FRESNO=[36.7378,-119.7871];
+  var TOWNS=[
+    ['Fresno',36.7378,-119.7871,true],
+    ['Clovis',36.8252,-119.7029],
+    ['Madera',36.9613,-120.0607],
+    ['Sanger',36.7080,-119.5560],
+    ['Selma',36.5708,-119.6121],
+    ['Kerman',36.7236,-120.0599]
+  ];
+  var map=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView(FRESNO,10);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
+    subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'
+  }).addTo(map);
+  L.circle(FRESNO,{radius:38000,color:'#E01E26',weight:1.5,fillColor:'#E01E26',fillOpacity:.06}).addTo(map);
+  var group=[];
+  TOWNS.forEach(function(t){
+    var home=t[3];
+    var m=L.circleMarker([t[1],t[2]],{radius:home?9:6,color:'#fff',weight:home?3:2,fillColor:home?'#E01E26':'#211D1A',fillOpacity:1}).addTo(map);
+    m.bindTooltip(t[0]+(home?' — home base':''),{direction:'top',className:'town-tt',permanent:!!home,offset:[0,-4]});
+    group.push(m);
+  });
+  try{map.fitBounds(L.featureGroup(group).getBounds().pad(0.28));}catch(e){}
+  setTimeout(function(){map.invalidateSize();},250);
+})();
+</script>
+</body>
+</html>
