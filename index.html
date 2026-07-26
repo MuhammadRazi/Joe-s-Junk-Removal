@@ -146,8 +146,9 @@ h3{font-size:20px;text-transform:none}
 .es-path[aria-pressed="true"] .pic .ico{color:var(--red-d)}
 .es-q{background:#fff;border:1px solid var(--lline);border-radius:12px;padding:18px 20px;margin-bottom:12px}
 .es-q .ql{font-weight:700;color:var(--ink);font-size:15px;margin-bottom:10px}
-.es-opts{display:flex;flex-wrap:wrap;gap:7px}
-.es-opt{border:1.6px solid var(--lline);background:#fff;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);transition:all .13s ease}
+.es-q .ql-hint{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.es-opts{display:flex;flex-wrap:wrap;gap:8px}
+.es-opt{display:inline-flex;align-items:center;min-height:44px;border:1.6px solid var(--lline);background:#fff;border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);transition:all .13s ease}
 .es-opt:hover{border-color:var(--red)}
 .es-opt[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red-d);box-shadow:inset 0 0 0 1px var(--red)}
 .es-note textarea{width:100%;border:1.6px solid var(--lline);border-radius:8px;padding:12px 14px;font-family:inherit;font-size:14.5px;color:var(--ink);resize:vertical;min-height:64px;background:#fff}
@@ -312,6 +313,7 @@ footer a{color:#9C948C}footer a:hover{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{border:1.6px solid var(--lline);background:#fff;border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink);transition:all .13s ease}
 .chip:hover{border-color:var(--red)}
+.chip{display:inline-flex;align-items:center;min-height:44px}
 .chip[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red-d);box-shadow:inset 0 0 0 1px var(--red)}
 .modal-send{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:460px){.modal-send{grid-template-columns:1fr}}
@@ -817,15 +819,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLB();c
 var $=function(id){return document.getElementById(id);};
 var CONFIG={
   items:{project:'Single / Few Items',qs:[
-    {k:'What is it',o:['Furniture','Appliance','Mattress','Hot tub','Other']},
+    {k:'What is it',multi:true,o:['Furniture','Appliance','Mattress','Hot tub','Other']},
     {k:'How many',o:['1 item','2–3 items','Several','Not sure']},
     {k:'Where is it',o:['Curbside / driveway','Inside home','Backyard','Garage']}],def:[4,3,0]},
   furniture:{project:'Furniture & Appliances',qs:[
-    {k:'Items',o:['Couch / sofa','Mattress / bed','Fridge / washer','Multiple','Other']},
+    {k:'Items',multi:true,o:['Couch / sofa','Mattress / bed','Fridge / washer','Multiple','Other']},
     {k:'How much',o:['1–2 pieces','About half a load','Full truck load','Not sure']},
     {k:'Where is it',o:['Curbside','Inside home','Upstairs','Garage']}],def:[4,3,0]},
   cleanout:{project:'Garage / Storage Cleanout',qs:[
-    {k:'Space',o:['Garage','Storage unit','Shed','A room']},
+    {k:'Space',multi:true,o:['Garage','Storage unit','Shed','A room']},
     {k:'How full',o:['Partly full','Mostly full','Packed','Not sure']},
     {k:'Access',o:['Ground level','Stairs','Tight access','Not sure']}],def:[0,3,0]},
   property:{project:'Property / Apartment Cleanout',qs:[
@@ -833,21 +835,29 @@ var CONFIG={
     {k:'Size',o:['Studio / 1BR','2–3 BR','4 BR+','Not sure']},
     {k:'How much',o:['Light','Moderate','Heavy / packed','Not sure']}],def:[0,3,3]},
   yard:{project:'Yard Waste & Debris',qs:[
-    {k:'Debris',o:['Brush / branches','Leaves / grass','Dirt / soil','Mixed']},
+    {k:'Debris',multi:true,o:['Brush / branches','Leaves / grass','Dirt / soil','Mixed']},
     {k:'How much',o:['Small pile','Pickup load','Trailer load','Not sure']},
     {k:'Access',o:['Front yard','Backyard','Alley','Not sure']}],def:[3,3,0]},
   construction:{project:'Construction / Remodel Debris',qs:[
-    {k:'Debris',o:['Wood / lumber','Drywall','Concrete','Mixed']},
+    {k:'Debris',multi:true,o:['Wood / lumber','Drywall','Concrete','Mixed']},
     {k:'How much',o:['A little','Pickup load','Trailer load','Not sure']},
     {k:'Access',o:['Curbside','Inside','Backyard','Not sure']}],def:[3,3,0]}
 };
-var sel={path:'items',a:CONFIG.items.def.slice()};
-function rowBtns(list,cur,cb){
+function initA(C){return C.qs.map(function(q,i){return [C.def[i]];});}
+var sel={path:'items',a:initA(CONFIG.items)};
+function rowBtns(qi,q){
   var wrap=document.createElement('div');wrap.className='es-opts';
-  list.forEach(function(t,i){
+  q.o.forEach(function(t,i){
     var b=document.createElement('button');b.type='button';b.className='es-opt';b.textContent=t;
-    b.setAttribute('aria-pressed',i===cur?'true':'false');
-    b.addEventListener('click',function(){cb(i);});
+    b.setAttribute('aria-pressed',sel.a[qi].indexOf(i)>-1?'true':'false');
+    b.addEventListener('click',function(){
+      var arr=sel.a[qi];
+      if(q.multi){var p=arr.indexOf(i);if(p>-1){if(arr.length>1)arr.splice(p,1);}else arr.push(i);}
+      else{sel.a[qi]=[i];}
+      // repaint this row immediately (works with or without hover — fixes mobile)
+      Array.prototype.forEach.call(wrap.children,function(cb,ci){cb.setAttribute('aria-pressed',sel.a[qi].indexOf(ci)>-1?'true':'false');});
+      draw();
+    });
     wrap.appendChild(b);
   });
   return wrap;
@@ -856,31 +866,32 @@ function renderQuestions(){
   var C=CONFIG[sel.path],box=$('esQuestions');box.innerHTML='';
   C.qs.forEach(function(q,qi){
     var el=document.createElement('div');el.className='es-q';
-    el.innerHTML='<div class="ql">'+q.k+'</div>';
-    el.appendChild(rowBtns(q.o,sel.a[qi],function(i){sel.a[qi]=i;draw();}));
+    el.innerHTML='<div class="ql">'+q.k+(q.multi?' <span class="ql-hint">select all that apply</span>':'')+'</div>';
+    el.appendChild(rowBtns(qi,q));
     box.appendChild(el);
   });
 }
+function valOf(qi){var q=CONFIG[sel.path].qs[qi];return sel.a[qi].map(function(i){return q.o[i];}).join(', ');}
 function draw(){
   var C=CONFIG[sel.path];
   document.querySelectorAll('#esPaths .es-path').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===sel.path?'true':'false');});
   $('qsProject').textContent=C.project;
   var kn=['qsK1','qsK2','qsK3'],vn=['qsV1','qsV2','qsV3'];
   for(var i=0;i<3;i++){
-    if(C.qs[i]){$(kn[i]).textContent=C.qs[i].k;$(vn[i]).textContent=C.qs[i].o[sel.a[i]];$(kn[i]).parentElement.style.display='';}
+    if(C.qs[i]){$(kn[i]).textContent=C.qs[i].k;$(vn[i]).textContent=valOf(i);$(kn[i]).parentElement.style.display='';}
     else{$(kn[i]).parentElement.style.display='none';}
   }
   var note=$('esNote').value.trim();
   var msg="Hi Joe, I'd like a free quote from Joe's Junk Removal.\n\n";
   msg+="Job: "+C.project+"\n";
-  C.qs.forEach(function(q,qi){msg+=q.k+": "+q.o[sel.a[qi]]+"\n";});
+  C.qs.forEach(function(q,qi){msg+=q.k+": "+valOf(qi)+"\n";});
   if(note) msg+="Details: "+note+"\n";
   msg+="\nI'll text a couple photos of the items.\nMy address:\nBest time for pickup:";
   $('esText').href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
   $('esMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Free quote request — '+C.project)+'&body='+encodeURIComponent(msg);
 }
 document.querySelectorAll('#esPaths .es-path').forEach(function(b){
-  b.addEventListener('click',function(){sel={path:b.dataset.k,a:CONFIG[b.dataset.k].def.slice()};renderQuestions();draw();});
+  b.addEventListener('click',function(){sel={path:b.dataset.k,a:initA(CONFIG[b.dataset.k])};renderQuestions();draw();});
 });
 $('esNote').addEventListener('input',draw);
 renderQuestions();draw();
